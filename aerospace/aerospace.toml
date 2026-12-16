@@ -1,5 +1,7 @@
 # Start AeroSpace at login
+config-version = 2
 start-at-login = true
+persistent-workspaces = ["1", "2", "3", "4", "5"]
 
 # Startup commands
 after-startup-command = [
@@ -51,35 +53,21 @@ on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
     alt-v = 'split vertical'
     alt-f = 'fullscreen'
     alt-s = 'layout v_accordion' # 'layout stacking' in i3
-    alt-w = 'layout h_accordion' # 'layout tabbed' in i3
-    alt-e = 'layout tiles horizontal vertical' # 'layout toggle split' in i3
+    alt-d = 'layout h_accordion' # 'layout tabbed' in i3
+    alt-g = 'layout tiles horizontal vertical' # 'layout toggle split' in i3
     alt-shift-space = 'layout floating tiling' # 'floating toggle' in i3
 
     # Change workspace
-    ctrl-q = 'workspace 1'
-    ctrl-w = 'workspace 2'
-    ctrl-e = 'workspace 3'
-    ctrl-r = 'workspace 4'
-    ctrl-t = 'workspace 5'
-    ctrl-y = 'workspace 6'
-    alt-1 = 'workspace 1'
-    alt-2 = 'workspace 2'
-    alt-3 = 'workspace 3'
-    alt-4 = 'workspace 4'
-    alt-5 = 'workspace 5'
-    alt-6 = 'workspace 6'
-
-    # Move window to workspace
-    alt-shift-1 = 'move-node-to-workspace 1'
-    alt-shift-2 = 'move-node-to-workspace 2'
-    alt-shift-3 = 'move-node-to-workspace 3'
-    alt-shift-4 = 'move-node-to-workspace 4'
-    alt-shift-5 = 'move-node-to-workspace 5'
-    alt-shift-6 = 'move-node-to-workspace 6'
+    alt-shift-q = 'workspace 1'
+    alt-shift-w = 'workspace 2'
+    alt-shift-e = 'workspace 3'
+    alt-shift-r = 'workspace 4'
+    alt-shift-t = 'workspace 5'
 
     # Modes
     alt-shift-c = 'reload-config'
-    alt-r = 'mode resize'
+    alt-m = 'mode resize'
+    alt-shift-m = 'mode workspace'
 
 [mode.resize.binding]
     left  = 'resize smart -50'
@@ -90,96 +78,106 @@ on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
     enter = 'mode main'
     esc = 'mode main'
 
+[mode.workspace.binding]
+    q = 'move-node-to-workspace 1'
+    w = 'move-node-to-workspace 2'
+    e = 'move-node-to-workspace 3'
+    r = 'move-node-to-workspace 4'
+    t = 'move-node-to-workspace 5'
+    esc = 'mode main'
+    enter = 'mode main'
+
 [workspace-to-monitor-force-assignment]
     # Dual monitors ->  Bottom/Left-Vertical: Secondary - Top/Right-Horizontal: Main
     # Single monitor -> Main full screen
     1 = ["main"]
     2 = ["main"]
-    3 = ["main"]
+    3 = ["secondary", "main"]
     4 = ["secondary", "main"]
     5 = ["secondary", "main"]
-    6 = ["secondary", "main"]
 
 # Browser
-[[on-window-detected]]
-    if.app-id = 'com.google.Chrome'
-    run = 'move-node-to-workspace 1'
 [[on-window-detected]]
     if.app-id = 'com.apple.Safari'
     run = 'move-node-to-workspace 1'
 [[on-window-detected]]
-    if.app-id = 'ai.perplexity.comet'
+    if.app-id = 'net.imput.helium'
     run = 'move-node-to-workspace 1'
 
-# IDEs & Terminal
-[[on-window-detected]]
-    if.app-id = 'com.microsoft.VSCode'
-    run = 'move-node-to-workspace 2'
+# IDEs, Terminal & Tools
 [[on-window-detected]]
     if.app-id = 'com.apple.dt.Xcode'
-    run = 'move-node-to-workspace 2'
-[[on-window-detected]]
-    if.app-id = 'com.github.wez.wezterm'
     run = 'move-node-to-workspace 2'
 [[on-window-detected]]
     if.app-id = 'com.mitchellh.ghostty'
     run = 'move-node-to-workspace 2'
 [[on-window-detected]]
-    if.app-id = 'dev.zed.Zed'
+    if.app-id = 'com.github.githubapp'
     run = 'move-node-to-workspace 2'
 
-# Tools
 [[on-window-detected]]
     if.app-id = 'com.jetbrains.datagrip'
-    run = 'move-node-to-workspace 3'
+    run = 'move-node-to-workspace 2'
 [[on-window-detected]]
     if.app-id = 'app.yaak.desktop'
-    run = 'move-node-to-workspace 3'
+    run = 'move-node-to-workspace 2'
 [[on-window-detected]]
     if.app-id = 'com.electron.dockerdesktop'
-    run = 'move-node-to-workspace 3'
+    run = 'move-node-to-workspace 2'
 [[on-window-detected]]
     if.app-id = 'us.zoom.xos'
-    run = 'move-node-to-workspace 3'
+    run = 'move-node-to-workspace 2'
 [[on-window-detected]]
-    if.app-id = 'com.apple.iCal'
-    run = 'move-node-to-workspace 3'
+    if.app-id = 'com.stablyai.orca'
+    run = 'move-node-to-workspace 2'
+[[on-window-detected]]
+    if.app-id = 'ai.elementlabs.lmstudio'
+    run = 'move-node-to-workspace 2'
+[[on-window-detected]]
+    if.app-id = 'com.anthropic.claudefordesktop'
+    run = 'move-node-to-workspace 2'
+[[on-window-detected]]
+    if.app-id = 'com.anthropic.aibo.macOS'
+    run = 'move-node-to-workspace 2'
 
 # Communications
 [[on-window-detected]]
     if.app-id = 'com.tinyspeck.slackmacgap'
-    run = 'move-node-to-workspace 4'
+    run = 'move-node-to-workspace 3'
 [[on-window-detected]]
     if.app-id = 'net.whatsapp.WhatsApp'
-    run = 'move-node-to-workspace 4'
+    run = 'move-node-to-workspace 3'
 [[on-window-detected]]
     if.app-id = 'com.apple.mail'
-    run = 'move-node-to-workspace 4'
+    run = 'move-node-to-workspace 3'
 
 # Design & PM
 [[on-window-detected]]
+    if.app-id = 'com.apple.iCal'
+    run = 'move-node-to-workspace 4'
+[[on-window-detected]]
     if.app-id = 'com.figma.Desktop'
-    run = 'move-node-to-workspace 5'
+    run = 'move-node-to-workspace 4'
 [[on-window-detected]]
     if.app-id = 'notion.id'
-    run = 'move-node-to-workspace 5'
+    run = 'move-node-to-workspace 4'
 [[on-window-detected]]
     if.app-id = 'com.linear'
-    run = 'move-node-to-workspace 5'
+    run = ['move-node-to-workspace 4', 'layout tiling']
 
 # Media
 [[on-window-detected]]
     if.app-id = 'com.spotify.client'
-    run = 'move-node-to-workspace 6'
+    run = 'move-node-to-workspace 5'
 [[on-window-detected]]
     if.app-id = 'com.sertacozercan.Kaset'
-    run = 'move-node-to-workspace 6'
+    run = 'move-node-to-workspace 5'
 [[on-window-detected]]
     if.app-id = 'com.apple.Music'
-    run = 'move-node-to-workspace 6'
+    run = 'move-node-to-workspace 5'
 [[on-window-detected]]
     if.app-id = 'com.apple.podcasts'
-    run = 'move-node-to-workspace 6'
+    run = 'move-node-to-workspace 5'
 [[on-window-detected]]
     if.app-id = 'com.apple.TV'
-    run = 'move-node-to-workspace 6'
+    run = 'move-node-to-workspace 5'
