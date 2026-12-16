@@ -1,3 +1,4 @@
 .vscode/
 nvim/lazy-lock.json
 tmux/plugins/
+/yazi/flavors/
