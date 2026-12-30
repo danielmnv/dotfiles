@@ -12,6 +12,7 @@ after-startup-command = [
 exec-on-workspace-change = ['/bin/bash', '-c',
     'sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE'
 ]
+on-focus-changed = ['exec-and-forget sketchybar --trigger aerospace_focus_change']
 
 enable-normalization-flatten-containers = false
 enable-normalization-opposite-orientation-for-nested-containers = false
@@ -112,9 +113,11 @@ on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
     if.app-id = 'com.mitchellh.ghostty'
     run = 'move-node-to-workspace 2'
 [[on-window-detected]]
+    if.app-id = 'dev.herdr.app'
+    run = 'move-node-to-workspace 2'
+[[on-window-detected]]
     if.app-id = 'com.github.githubapp'
     run = 'move-node-to-workspace 2'
-
 [[on-window-detected]]
     if.app-id = 'com.jetbrains.datagrip'
     run = 'move-node-to-workspace 2'
@@ -128,16 +131,7 @@ on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
     if.app-id = 'us.zoom.xos'
     run = 'move-node-to-workspace 2'
 [[on-window-detected]]
-    if.app-id = 'com.stablyai.orca'
-    run = 'move-node-to-workspace 2'
-[[on-window-detected]]
     if.app-id = 'ai.elementlabs.lmstudio'
-    run = 'move-node-to-workspace 2'
-[[on-window-detected]]
-    if.app-id = 'com.anthropic.claudefordesktop'
-    run = 'move-node-to-workspace 2'
-[[on-window-detected]]
-    if.app-id = 'com.anthropic.aibo.macOS'
     run = 'move-node-to-workspace 2'
 
 # Communications
@@ -150,6 +144,19 @@ on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 [[on-window-detected]]
     if.app-id = 'com.apple.mail'
     run = 'move-node-to-workspace 3'
+[[on-window-detected]]
+    if.app-id = 'com.apple.MobileSMS'
+    run = 'move-node-to-workspace 3'
+# AI Chat apps
+[[on-window-detected]]
+    if.app-id = 'com.anthropic.claudefordesktop'
+    run = 'move-node-to-workspace 2'
+[[on-window-detected]]
+    if.app-id = 'com.anthropic.aibo.macOS'
+    run = 'move-node-to-workspace 2'
+[[on-window-detected]]
+    if.app-id = 'com.openai.codex'
+    run = 'move-node-to-workspace 2'
 
 # Design & PM
 [[on-window-detected]]
@@ -174,9 +181,6 @@ on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
     run = 'move-node-to-workspace 5'
 [[on-window-detected]]
     if.app-id = 'com.apple.Music'
-    run = 'move-node-to-workspace 5'
-[[on-window-detected]]
-    if.app-id = 'com.apple.podcasts'
     run = 'move-node-to-workspace 5'
 [[on-window-detected]]
     if.app-id = 'com.apple.TV'
