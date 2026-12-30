@@ -9,6 +9,9 @@ light_name = "catppuccin-latte"
 [ui]
 status_indicators = "symbols"
 
+[ui.sidebar.agents]
+rows = [["state_icon", "machine", "workspace", "tab"], ["$agent_line"]]
+
 [ui.toast]
 delivery = "off"
 

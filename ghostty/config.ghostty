@@ -2,6 +2,8 @@ theme = light:Catppuccin Latte,dark:Catppuccin Mocha
 font-family = Hack Nerd Font
 font-style = Bold
 font-size = 15
+# Agent logos for terminal status displays.
+font-codepoint-map = U+EA88,U+EA93,U+EB0B,U+EBEC=sketchybar-app-font
 background-opacity = 0.95
 window-padding-x = 10
 window-padding-y = 6
