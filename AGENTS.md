@@ -24,6 +24,7 @@ stow .   # symlinks all packages into ~/.config/
 | `sketchybar/` | `sketchybarrc` | Status bar. Items in `items/`, event handlers in `plugins/` |
 | `nvim/` | `init.lua` | Neovim config (lazy.nvim). Plugins in `lua/plugins/` |
 | `herdr/` | `config.toml` | Terminal multiplexer. Prefix C-a, vi-nav, Catppuccin theme |
+| `herdr-app/` | `keys.json`, `mods/tmux-prefix/` | Herdr desktop app. Mirrors TUI prefix keymap; see `herdr-app/KEYMAP.md` |
 | `ghostty/` | `config.ghostty` | Primary terminal. Hack Nerd Font, dynamic theme |
 | `starship/` | `starship.toml` | Shell prompt. Catppuccin Mocha palette |
 | `zsh/` | `.zshrc` | Zsh config. Plugins, completions, integrations |
@@ -86,6 +87,12 @@ After any stow-related change (new/renamed package dir), run `stow .` from `~/.d
 - Theme is dynamic via `theme.auto_switch` with Catppuccin/Mocha dark and Latte light.
 - Prefix is C-a. Vi pane nav j/k/l/i; zoom m; splits `|` and `-`; previous tab p; goto picker w/g; workspace picker o.
 - Validate with `herdr config check`; reload with `herdr server reload-config`.
+
+### herdr-app
+- Desktop app config at `herdr-app/keys.json` and prefix-mode mod at `herdr-app/mods/tmux-prefix/`; stowed into `~/.config/herdr-app/`. Keep that directory real because the app writes runtime files there.
+- The desktop app does not read `herdr/config.toml`; keep both configs aligned.
+- Keymap source of truth: `herdr-app/KEYMAP.md`.
+- Validate mod with `herdr-app check ~/.config/herdr-app/mods/tmux-prefix`; check `herdr-app status` for config/mod errors.
 
 ### yazi
 - `yazi.toml` shows hidden files and symlink targets, sorts naturally, displays file sizes, and gives the preview pane more space.
