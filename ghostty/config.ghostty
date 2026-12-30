@@ -6,5 +6,5 @@ font-size = 15
 font-codepoint-map = U+EA88,U+EA93,U+EB0B,U+EBEC=sketchybar-app-font
 background-opacity = 0.95
 window-padding-x = 10
-window-padding-y = 6
+window-padding-y = 10
 macos-titlebar-style = hidden
