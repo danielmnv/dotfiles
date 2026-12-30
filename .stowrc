@@ -3,4 +3,5 @@
 --restow
 --ignore=.stowrc
 --ignore=README.md
+--ignore=AGENTS.md
 --ignore=.vscode
