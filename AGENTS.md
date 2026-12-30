@@ -84,7 +84,7 @@ After any stow-related change (new/renamed package dir), run `stow .` from `~/.d
 - Config at `herdr/config.toml`, stowed to `~/.config/herdr/config.toml`.
 - Herdr writes runtime files (`session.json`, logs, sockets) to `~/.config/herdr/`; they are gitignored. Keep that directory real and only symlink the config file.
 - Theme is dynamic via `theme.auto_switch` with Catppuccin/Mocha dark and Latte light.
-- Prefix is C-a. Vi pane nav j/k/l/i; zoom m; splits `|` and `-`; scratch popup p; goto picker w/g; workspace picker o.
+- Prefix is C-a. Vi pane nav j/k/l/i; zoom m; splits `|` and `-`; previous tab p; goto picker w/g; workspace picker o.
 - Validate with `herdr config check`; reload with `herdr server reload-config`.
 
 ### yazi

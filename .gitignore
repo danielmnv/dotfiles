@@ -1,4 +1,9 @@
 .vscode/
 nvim/lazy-lock.json
-tmux/plugins/
+herdr/session.json
+herdr/sessions/
+herdr/session-snapshots/
+herdr/*.log
+herdr/*.sock*
+herdr/.plugins.lock
 /yazi/flavors/
